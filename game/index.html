@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDFORGE DUEL — a word game where letters heat up</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo">WORDFORGE <span>DUEL</span></div>
+      <div id="tagline">Forge words. Heat your letters. Don't burn your best ones.</div>
+    </div>
+    <div id="clockbox">
+      <div id="timerlabel">TIME</div>
+      <div id="timer">1:30</div>
+      <div id="timerbar"><div id="timerfill"></div></div>
+    </div>
+    <div id="badges">
+      <div id="targetbadge">RACE TO 400</div>
+      <div id="streakbadge">STREAK ×1.0</div>
+      <button id="helpbtn" type="button">HOW TO PLAY</button>
+    </div>
+  </header>
+
+  <section id="race">
+    <div class="racerow">
+      <div class="racename you">YOU</div>
+      <div class="racebar"><div id="youbar" class="racefill you"></div></div>
+      <div id="youscore" class="racescore">0</div>
+    </div>
+    <div class="racerow">
+      <div class="racename rival">RIVAL SMITH</div>
+      <div class="racebar"><div id="rivalbar" class="racefill rival"></div></div>
+      <div id="rivalscore" class="racescore">0</div>
+    </div>
+  </section>
+
+  <main id="board">
+    <section id="playarea">
+      <div id="traylabel">YOUR WORD <span id="trayhint">type letters or click tiles</span></div>
+      <div id="tray"></div>
+      <div id="trayvalue"></div>
+      <div id="racklabel">LETTER RACK <span class="dim">— heat rises every time a letter is forged</span></div>
+      <div id="rack"></div>
+      <div id="actions">
+        <button id="forgebtn" type="button">🔨 FORGE <span class="keyhint">Enter</span></button>
+        <button id="clearbtn" type="button">CLEAR <span class="keyhint">Esc</span></button>
+        <button id="shufflebtn" type="button">SHUFFLE</button>
+      </div>
+      <div id="feedback"></div>
+      <div id="breakdown"></div>
+      <div id="popup"></div>
+    </section>
+
+    <aside id="sidepanel">
+      <div id="rivalbox">
+        <div class="paneltitle">RIVAL SMITH'S RACK</div>
+        <div id="rivalrack"></div>
+        <div class="paneltitle feedtitle">DUEL FEED</div>
+        <div id="feed"></div>
+      </div>
+      <div id="legendbox">
+        <div class="paneltitle">HEAT LEGEND</div>
+        <div class="legendrow"><span class="swatch h0"></span> Cool ×1</div>
+        <div class="legendrow"><span class="swatch h1"></span> Warm ×2</div>
+        <div class="legendrow"><span class="swatch h2"></span> Hot ×3</div>
+        <div class="legendrow"><span class="swatch h3"></span> White-hot ×4 — <b>CRACKS!</b></div>
+        <div class="legendnote">Length bonus: 4→+5 · 5→+12 · 6→+20 · 7→+30 · 8→+45</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="controls">
+    Type letters · click tiles · <b>Enter</b> = forge · <b>⌫</b> = undo letter · <b>Esc</b> = clear · First to <b>400</b> wins, or best score at 0:00
+  </footer>
+
+  <div id="helppanel" class="overlay hidden">
+    <div class="panelcard">
+      <div class="panelhead">HOW TO PLAY</div>
+      <ul class="rules">
+        <li><b>Build words</b> from your 8 letter tiles (3–8 letters) and press <b>FORGE</b>. Longer words earn big length bonuses.</li>
+        <li><b>Race Rival Smith</b> to <b>400 points</b> — or have the higher score when the 90-second timer ends.</li>
+        <li><b>Streaks multiply:</b> every valid word in a row adds +0.1× to your score multiplier (up to ×2.0). A dud word loses the streak.</li>
+        <li><b>Rival Smith</b> forges a word every few seconds. Watch the duel feed and the race bars.</li>
+      </ul>
+      <div class="twist">
+        <div class="twisthead">THE TWIST — HEAT</div>
+        Hot letters score ×2 / ×3 / ×4, but a <b>white-hot</b> letter <b>CRACKS</b> if forged again: it shatters, costs −15 points and kills your streak. Rotate your vocabulary — or burn your best letters.
+      </div>
+      <div class="heatrow">
+        <span class="swatch h0"></span> Cool ×1
+        <span class="swatch h1"></span> Warm ×2
+        <span class="swatch h2"></span> Hot ×3
+        <span class="swatch h3"></span> White-hot ×4 = CRACKS
+      </div>
+      <div class="controlsline">Controls: type letters · click tiles · <b>Enter</b> = forge · <b>⌫</b> = undo letter · <b>Esc</b> = clear</div>
+      <button id="startbtn" type="button">START DUEL</button>
+      <button id="closehelpbtn" type="button" class="ghostbtn">BACK TO THE FORGE</button>
+    </div>
+  </div>
+
+  <div id="endpanel" class="overlay hidden">
+    <div class="panelcard">
+      <div id="endbanner">YOU WIN</div>
+      <div id="endscore">412–388</div>
+      <div id="endstats"></div>
+      <button id="againbtn" type="button">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
